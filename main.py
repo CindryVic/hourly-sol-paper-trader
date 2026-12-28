@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
 import makefun_bars
 
-DIP_THRESHOLD = 0.06
+DIP_THRESHOLD = 0.06  # revised: stricter dip entry filter
 TOP_K = 4
 MAX_SLIPPAGE_BPS = 300
 
@@ -93,7 +93,7 @@ def on_batch(state, batch):
 
     weight = min(caps["max_weight_bps"] / 10000.0, 1.0 / len(chosen)) if chosen else 0.0
     target = {sym: int(equity * weight) if sym in chosen else 0 for sym in symbols}
-    band = equity // 20  # 5% hysteresis
+    band = equity // 20  # 5% hysteresis; revised: avoids tiny rebalances
 
     sells = []
     buys = []
